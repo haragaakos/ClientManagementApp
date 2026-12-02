@@ -4,8 +4,10 @@
 
 <p>Biztosan törölni szeretné az ügyfelet: <strong>@Model.Name</strong>?(A hozzá tartozó címek is törlődni fognak!)</p>
 
-<form asp-action="Delete" method="post">
+<form asp-action="Delete" method="post" class="responsive-form">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-outline-danger">Törlés</button>
-    <a asp-action="Index" class="btn btn-outline-secondary">Mégse</a>
+    <div class="action-group">
+        <button type="submit" class="btn btn-outline-danger">Törlés</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Mégse</a>
+    </div>
 </form>

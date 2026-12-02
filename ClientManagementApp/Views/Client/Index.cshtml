@@ -1,64 +1,75 @@
 ﻿@model IEnumerable<ClientManagementApp.Models.Client>
 
-<h2>Ügyfelek listája</h2>
+<div class="page-heading">
+    <h2>Ügyfelek listája</h2>
+    <div class="action-group">
+        <a asp-action="Create" class="btn btn-outline-primary">Új ügyfél felvétele</a>
+        <a asp-controller="Address" asp-action="Create" class="btn btn-outline-primary">Új cím hozzáadása</a>
+    </div>
+</div>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Ügyfél neve</th>
-            <th>Ügyfél műveletek</th>
-            <th>JSON Generálás</th>
-            <th>Címek</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var client in Model)
-        {
-            <tr>
-                <td>@client.Name
-                <td>
-                    <a asp-action="Edit" asp-route-id="@client.Id" class="btn btn-outline-success btn-sm">Ügyfélnév Módosítása</a>
-                    <a asp-action="Delete" asp-route-id="@client.Id" class="btn btn-outline-danger btn-sm">Ügyfél Törlése</a>
-                </td></td>
-                <td>@(client.IsJsonGenerated ? "Igen" : "Nem")</td>
-                <td>
-                    <table class="table table-sm">
-                        <thead>
-                            <tr>
-                                <th>Típus</th>
-                                <th>Ország</th>
-                                <th>Irányítószám</th>
-                                <th>Város</th>
-                                <th>Utca</th>
-                                <th>Házszám</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var address in client.Addresses)
-                            {
+<div class="client-list">
+    @foreach (var client in Model)
+    {
+        <article class="client-card">
+            <div class="client-card-header">
+                <div>
+                    <h3>@client.Name</h3>
+                    <span class="text-muted">JSON generálva: @(client.IsJsonGenerated ? "Igen" : "Nem")</span>
+                </div>
+                <div class="action-group">
+                    <a asp-action="Edit" asp-route-id="@client.Id" class="btn btn-outline-success btn-sm">Ügyfélnév módosítása</a>
+                    <a asp-action="Delete" asp-route-id="@client.Id" class="btn btn-outline-danger btn-sm">Ügyfél törlése</a>
+                </div>
+            </div>
+
+            <div class="address-section">
+                <h4>Címek</h4>
+                @if (client.Addresses.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
                                 <tr>
-                                    <td>@address.Type</td>
-                                    <td>@address.Country</td>
-                                    <td>@address.ZipCode</td>
-                                    <td>@address.City</td>
-                                    <td>@address.Street</td>
-                                    <td>@address.HouseNumber</td>
+                                    <th>Típus</th>
+                                    <th>Ország</th>
+                                    <th>Irányítószám</th>
+                                    <th>Város</th>
+                                    <th>Utca</th>
+                                    <th>Házszám</th>
+                                    <th class="text-end">Műveletek</th>
                                 </tr>
-                                <tr>
-                                    <td colspan="6">
-                                        <a asp-controller="Address" asp-action="Edit" asp-route-id="@address.Id" class="btn btn-outline-success btn-sm">Cím módosítása</a>
-                                        <a asp-controller="Address" asp-action="Delete" asp-route-id="@address.Id" class="btn btn-outline-danger btn-sm">Cím törlése</a>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </td>
-                
-            </tr>
-        }
-    </tbody>
-</table>
+                            </thead>
+                            <tbody>
+                                @foreach (var address in client.Addresses)
+                                {
+                                    <tr>
+                                        <td>@address.Type</td>
+                                        <td>@address.Country</td>
+                                        <td>@address.ZipCode</td>
+                                        <td>@address.City</td>
+                                        <td>@address.Street</td>
+                                        <td>@address.HouseNumber</td>
+                                        <td>
+                                            <div class="action-group justify-content-end">
+                                                <a asp-controller="Address" asp-action="Edit" asp-route-id="@address.Id" class="btn btn-outline-success btn-sm">Módosítás</a>
+                                                <a asp-controller="Address" asp-action="Delete" asp-route-id="@address.Id" class="btn btn-outline-danger btn-sm">Törlés</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Ehhez az ügyfélhez még nincs cím rögzítve.</p>
+                }
+            </div>
+        </article>
+    }
+</div>
 
 <a asp-action="Create" class="btn btn-outline-primary mt-3">Új ügyfél felvétele</a>
 <a asp-controller="Address" asp-action="Create" class="btn btn-outline-primary mt-3">Új cím hozzáadása</a>

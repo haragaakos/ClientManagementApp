@@ -2,13 +2,15 @@
 
 <h2>Ügyfélnév módosítása</h2>
 
-<form asp-action="Edit" method="post">
+<form asp-action="Edit" method="post" class="responsive-form">
     <input type="hidden" asp-for="Id" />
     <div>
         <label>Név</label>
         <input asp-for="Name" class="form-control" required />
     </div>
-    <button type="submit" class="btn btn-outline-success mt-3">Módosítás</button>
-    <a asp-action="Index" asp-controller="Client" class="btn btn-outline-secondary mt-3">Mégse</a>
+    <div class="action-group">
+        <button type="submit" class="btn btn-outline-success">Módosítás</button>
+        <a asp-action="Index" asp-controller="Client" class="btn btn-outline-secondary">Mégse</a>
+    </div>
 </form>
 

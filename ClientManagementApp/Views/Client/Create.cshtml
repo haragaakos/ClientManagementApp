@@ -2,12 +2,14 @@
 
 <h2>Új ügyfél felvétele</h2>
 
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" class="responsive-form">
     <div>
         <label>Név</label>
         <input asp-for="Name" class="form-control" required />
     </div>
-    <button type="submit" class="btn btn-outline-primary mt-3">Rögzítés</button>
-    <a asp-action="Index" asp-controller="Client" class="btn btn-outline-secondary mt-3">Mégse</a>
+    <div class="action-group">
+        <button type="submit" class="btn btn-outline-primary">Rögzítés</button>
+        <a asp-action="Index" asp-controller="Client" class="btn btn-outline-secondary">Mégse</a>
+    </div>
 </form>
 
